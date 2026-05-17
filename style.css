@@ -1,0 +1,147 @@
+        /* --- ESTILOS CSS --- */
+        :root {
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-principal: #333333;
+            --text-secundario: #666666;
+            --borda: #cccccc;
+            --input-bg: #ffffff;
+        }
+
+        body.dark-mode {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-principal: #ffffff;
+            --text-secundario: #aaaaaa;
+            --borda: #444444;
+            --input-bg: #2d2d2d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-principal);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .toggle-tema {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            padding: 10px 20px;
+            background-color: var(--card-bg);
+            color: var(--text-principal);
+            border: 1px solid var(--borda);
+            border-radius: 20px;
+            font-size: 14px;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        .form-container {
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            width: 100%;
+            max-width: 450px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 5px;
+        }
+
+        .subtitulo {
+            text-align: center;
+            color: var(--text-secundario);
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .form-linha {
+            display: flex;
+            gap: 15px;
+        }
+
+        .form-linha .input-group {
+            flex: 1;
+        }
+
+        .form-linha .grupo-idade {
+            flex: 0 0 110px; 
+        }
+
+        .input-group {
+            margin-bottom: 18px;
+            position: relative;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--borda);
+            border-radius: 4px;
+            font-size: 14px;
+            outline: none;
+            background-color: var(--input-bg);
+            color: var(--text-principal);
+        }
+
+        .input-group input:focus, .input-group select:focus {
+            border-color: #28a745;
+        }
+
+        .btn-enviar {
+            width: 100%;
+            padding: 12px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .btn-enviar:hover {
+            background-color: #218838;
+        }
+
+        /* --- ESTILOS DO AVISO DE IDADE --- */
+        .texto-aviso {
+            display: none;
+            color: #b58100;
+            font-size: 11px;
+            margin-top: 4px;
+            font-weight: bold;
+        }
+
+        /* Estilo aplicado quando o usuário é menor de idade */
+        .grupo-idade.aviso-menor input {
+            border-color: #ffc107 !important;
+        }
+
+        .grupo-idade.aviso-menor .texto-aviso {
+            display: block; /* Revela o texto de aviso */
+        }

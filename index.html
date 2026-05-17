@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário Master</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Botão do Modo Escuro -->
+    <button id="btn-tema" class="toggle-tema">🌓 Modo Escuro</button>
+
+      <div class="form-container">
+        <h2>Formulário de Cadastro</h2>
+        <p class="subtitulo">Preencha os campos abaixo para enviar seus dados atuais.</p>
+        
+        <form id="meuFormulario">
+            <div class="input-group">
+                <label for="nome">Nome Completo</label>
+                <input type="text" id="nome" name="nome" placeholder="Ex: João Silva" required>
+            </div>
+
+            <div class="form-linha">
+                <div class="input-group">
+                    <label for="estado">Estado (UF)</label>
+                    <select id="estado" name="estado" required>
+                        <option value="">Selecione...</option>
+                        <option value="SP">São Paulo (SP)</option>
+                        <option value="RJ">Rio de Janeiro (RJ)</option>
+                        <option value="MG">Minas Gerais (MG)</option>
+                        <option value="RS">Rio Grande do Sul (RS)</option>
+                        <option value="BA">Bahia (BA)</option>
+                        <option value="PR">Paraná (PR)</option>
+                    </select>
+                </div>
+
+                <div id="campo-idade-grupo" class="input-group grupo-idade">
+                    <label for="idade">Idade</label>
+                    <input type="number" id="idade" name="idade" placeholder="Ex: 25" min="0" max="120" required>
+                    <!-- Elemento que vai carregar o texto do aviso -->
+                    <span class="texto-aviso">Menor de idade</span>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-enviar">Enviar Dados</button>
+        </form>
+    </div>
+    <!-- Garanta que esta tag esteja exatamente antes do fechamento do body -->
+    <script src="script.js"></script>
+</body>
+</html>
